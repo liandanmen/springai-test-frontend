@@ -4,7 +4,8 @@ const TOKEN_KEY = 'authToken'
 const USER_KEY = 'authUser'
 
 export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081',
+  // 生产构建时传空字符串，走同源相对路径（由 Nginx 反向代理到后端），换域名/IP 都不用重新打包
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8081',
   timeout: 30000
 })
 
