@@ -140,11 +140,10 @@ export default {
       try {
         unwrapResult(await http.delete(`/api/kb/document/${doc.id}`))
         ElMessage.success('删除成功')
-        options.onSuccess?.(doc)   //通知父组件删除成功
-        await this.loadDocuments()
+        await this.loadDocuments()               // 刷新左侧列表
       } catch (err) {
+        // 只报失败，不要再调 options.onSuccess —— removeDocument 没有 options 参数
         ElMessage.error(err.response?.data?.msg || '删除失败')
-        options.onError?.(err)
       }
     },
     // ① 把 [n] 渲染成可点击的标签
