@@ -30,7 +30,15 @@ http.interceptors.response.use((response) => {
 
 export function unwrapResult(response) {
   const result = response.data
-  if (result?.code !== 1) throw new Error(result?.msg || '请求失败')
+  if (result?.code !== 1) {
+    // 业务失败时后端返回的是 HTTP 200 + code:0，axios 不会走 reject 分支。
+    // 把 result 挂回 error.response.data 上，页面里统一的
+    // `err.response?.data?.msg` 才能拿到后端真正的中文提示，
+    // 而不是退化成"上传失败""删除失败"这种没信息量的兜底文案。
+    const error = new Error(result?.msg || '请求失败')
+    error.response = { status: 200, data: result }
+    throw error
+  }
   return result.data
 }
 
