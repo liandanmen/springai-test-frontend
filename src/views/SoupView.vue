@@ -464,4 +464,30 @@ export default {
 
 .input-area { display: flex; gap: var(--space-3); padding-top: var(--space-3); align-items: center; }
 .input-area .el-input { flex: 1; }
+
+/* ===== 手机端 / Wap2App 适配 ===== */
+@media (max-width: 768px) {
+  .soup-app { flex-direction: column; height: 100dvh; overflow: hidden; }
+  .sidebar {
+    width: 100%;
+    max-height: 22vh;
+    flex-shrink: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-3);
+  }
+  .new-btn { margin-bottom: var(--space-2); }
+  .delete-icon { opacity: 1; }
+  .main { padding: var(--space-3); }
+  .header { gap: var(--space-2); flex-wrap: wrap; }
+  .header h2 { font-size: 15px; }
+  .soup-panel { flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0; }
+  .panel-card { max-height: 96px; }
+  .message-list { min-height: 70px; }
+  .bubble { max-width: 92%; }
+  .input-area { flex-wrap: wrap; gap: var(--space-2); }
+  .input-area .el-input { flex: 1 1 100%; min-width: 0; }
+  .input-area .el-button { flex: 1; margin-left: 0 !important; padding-left: 8px; padding-right: 8px; }
+  .empty-tip { margin-top: 8%; }
+}
 </style>

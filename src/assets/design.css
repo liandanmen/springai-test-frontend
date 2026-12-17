@@ -101,3 +101,21 @@ h4 {
 *::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* ==========================================================================
+   手机端 / Wap2App：弹窗不能超出屏幕宽度
+   ========================================================================== */
+@media (max-width: 768px) {
+  .el-dialog {
+    width: calc(100vw - 24px) !important;
+    max-width: 380px;
+    margin-top: 12vh !important;
+  }
+  .el-message-box {
+    width: calc(100vw - 24px) !important;
+    max-width: 360px;
+  }
+  .el-message {
+    max-width: calc(100vw - 24px);
+  }
+}

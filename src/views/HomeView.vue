@@ -114,4 +114,13 @@ export default {
   font-size: 13px;
   line-height: 1.6;
 }
+
+/* ===== 手机端 / Wap2App 适配 ===== */
+@media (max-width: 768px) {
+  .home { justify-content: flex-start; padding: 72px var(--space-4) var(--space-5); }
+  .home-actions { top: var(--space-4); right: var(--space-4); flex-wrap: wrap; }
+  .home h1 { font-size: 20px; margin-bottom: var(--space-4); }
+  .cards { grid-template-columns: 1fr; max-width: 360px; }
+  .card { padding: var(--space-5) var(--space-4); }
+}
 </style>
