@@ -335,23 +335,32 @@ export default {
 
 /* ===== 手机端 / Wap2App 适配 ===== */
 @media (max-width: 768px) {
-  .chat-app { flex-direction: column; height: 100dvh; overflow: hidden; }
+  .chat-app { flex-direction: column; height: 100%; overflow: hidden; }
   .sidebar {
     width: 100%;
     max-height: 26vh;
     flex-shrink: 0;
+    overflow: hidden;
     border-right: none;
     border-bottom: 1px solid var(--border);
     padding: var(--space-3);
   }
   .new-chat-btn { margin-bottom: var(--space-2); }
   .delete-icon { opacity: 1; }
-  .chat-main { padding: var(--space-3); }
+  .chat-main { padding: var(--space-3); min-height: 0; }
   .header { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
   .header h2 { font-size: 15px; margin: 0; }
   .message-list { min-height: 0; }
   .bubble { max-width: 92%; }
-  .input-area { gap: var(--space-2); }
+  .input-area {
+    gap: var(--space-2);
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: var(--space-2) 0 calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-page);
+  }
   .input-area .el-input { min-width: 0; }
   .input-area .el-button { flex-shrink: 0; padding-left: 14px; padding-right: 14px; }
   .empty-tip { margin-top: 12%; }

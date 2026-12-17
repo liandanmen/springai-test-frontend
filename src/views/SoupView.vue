@@ -467,7 +467,7 @@ export default {
 
 /* ===== 手机端 / Wap2App 适配 ===== */
 @media (max-width: 768px) {
-  .soup-app { flex-direction: column; height: 100dvh; overflow: hidden; }
+  .soup-app { flex-direction: column; height: 100%; overflow: hidden; }
   .sidebar {
     width: 100%;
     max-height: 22vh;
@@ -478,14 +478,23 @@ export default {
   }
   .new-btn { margin-bottom: var(--space-2); }
   .delete-icon { opacity: 1; }
-  .main { padding: var(--space-3); }
+  .main { padding: var(--space-3); min-height: 0; }
   .header { gap: var(--space-2); flex-wrap: wrap; }
   .header h2 { font-size: 15px; }
   .soup-panel { flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0; }
   .panel-card { max-height: 96px; }
   .message-list { min-height: 70px; }
   .bubble { max-width: 92%; }
-  .input-area { flex-wrap: wrap; gap: var(--space-2); }
+  .input-area {
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: var(--space-2);
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: var(--space-2) 0 calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-page);
+  }
   .input-area .el-input { flex: 1 1 100%; min-width: 0; }
   .input-area .el-button { flex: 1; margin-left: 0 !important; padding-left: 8px; padding-right: 8px; }
   .empty-tip { margin-top: 8%; }
